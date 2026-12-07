@@ -20,6 +20,7 @@ sealed class Screen(val route: String) {
     data object Discover : Screen("discover")
     data object Genres : Screen("genres")
     data object Search : Screen("search")
+    data object EveeAi : Screen("evee_ai")
     data object Settings : Screen("settings")
     data object Storage : Screen("storage")
     data object Friends : Screen("friends")

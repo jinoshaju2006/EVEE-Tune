@@ -294,6 +294,7 @@ fun LastWaveNavHost(
                     navController.navigate(Screen.Settings.route) { launchSingleTop = true }
                 },
                 onOpenSearch = { navController.navigate(Screen.Search.route) },
+                onOpenEveeAi = { navController.navigate(Screen.EveeAi.route) { launchSingleTop = true } },
                 onOpenDiscover = { navController.navigate(Screen.Discover.route) },
                 onOpenGenres = { navController.navigate(Screen.Genres.route) },
                 onOpenFriends = { navController.navigate(Screen.Friends.route) },
@@ -585,6 +586,12 @@ fun LastWaveNavHost(
                         navController.navigate(Screen.FeedPlaylistDetail.createRoute(playlistId))
                     },
                 )
+            }
+        }
+
+        composable(Screen.EveeAi.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.lastwave.app.ui.eveeai.EveeAiScreen(onBack = { navController.safePopBackStack(backStackEntry) })
             }
         }
 

@@ -243,6 +243,9 @@ android {
     val vivoOrigin = (project.findProperty("vivoOrigin") as? String)?.toBoolean() == true
 
     defaultConfig {
+        val eveeAiApiUrl = providers.environmentVariable("EVEE_AI_API_URL").orElse("").get()
+            .replace("\\", "\\\\").replace("\"", "\\\"")
+        buildConfigField("String", "EVEE_AI_API_URL", "\"$eveeAiApiUrl\"")
         applicationId = if (vivoOrigin) "com.tencent.qqmusic" else "com.evee.tune"
         buildConfigField("boolean", "VIVO_ORIGIN", vivoOrigin.toString())
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
