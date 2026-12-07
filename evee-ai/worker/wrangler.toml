@@ -1,0 +1,7 @@
+name = "evee-tune-ai"
+main = "src/index.ts"
+compatibility_date = "2026-12-07"
+workers_dev = true
+
+[ai]
+binding = "AI"
