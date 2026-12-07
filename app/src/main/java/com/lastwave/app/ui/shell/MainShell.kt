@@ -248,6 +248,7 @@ fun MainShell(
     onOpenPodcasts: () -> Unit = {},
     onOpenPodcastShow: (String) -> Unit = {},
     onOpenYouTubeLogin: () -> Unit = {},
+    onOpenEveeAi: () -> Unit = {},
     onReturnToHome: () -> Boolean = { false },
     mainShellViewModel: MainShellViewModel = hiltViewModel(),
 ) {
@@ -430,6 +431,7 @@ fun MainShell(
                             onOpenPodcasts = onOpenPodcasts,
                             onOpenPodcastShow = onOpenPodcastShow,
                             onOpenYouTubeLogin = onOpenYouTubeLogin,
+                            onOpenEveeAi = onOpenEveeAi,
                             feedTapEvents = feedTapEvents,
                         )
                         MainTab.STATS -> HomeScreen(
