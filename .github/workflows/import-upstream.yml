@@ -803,7 +803,7 @@ jobs:
           retention-days: 14
 
       - name: Publish EVEE Tune GitHub release
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
