@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/import-upstream.yml"
       - "app/build.gradle.kts"
+      - "evee-ai/**"
 
 permissions:
   contents: write
@@ -56,7 +57,7 @@ jobs:
           set -euo pipefail
           # Remove the previous imported source before overlaying the new upstream tree.
           # This prevents deleted/renamed upstream Kotlin files from surviving as stale duplicates.
-          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name 'README.md' ! -name 'evee_icon.png' ! -name 'app_icon_*.png' -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' ! -name 'README.md' ! -name 'evee-ai' ! -name 'evee_icon.png' ! -name 'app_icon_*.png' -exec rm -rf {} +
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='README.md' /tmp/lastwave-upstream/ ./
           # Preserve the user-uploaded EVEE Tune artwork and install it as the adaptive launcher icon.
           if [ ! -s evee_icon.png ]; then
@@ -746,6 +747,8 @@ jobs:
 
           PY
 
+          python3 evee-ai/apply_overlay.py
+
           cat > README.md <<'EOF'
           # EVEE Tune
 
@@ -784,6 +787,8 @@ jobs:
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
 
       - name: Build EVEE Tune debug APK
+        env:
+          EVEE_AI_API_URL: ${{ secrets.EVEE_AI_API_URL }}
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon :app:assembleDebug
